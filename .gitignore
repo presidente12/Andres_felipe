@@ -1,0 +1,21 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Data files
+data/processed/transporte_aereo.db
+data/processed/transporte_aereo_limpio.parquet
+*.db
+*.parquet
+*.xlsx
+*.csv
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/

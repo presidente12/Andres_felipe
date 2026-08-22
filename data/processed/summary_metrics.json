@@ -1,0 +1,151 @@
+{
+  "metadata": {
+    "estudiante": "ANDRES FELIPE TEJEDOR FIGUEROA",
+    "docente": "MG. ANDREW ARNEDO PERTUZ",
+    "institucion": "Corporación Universitaria Rafael Núñez",
+    "programa": "Especialización en Analítica de Datos",
+    "materia": "Visualización de Datos y Business Intelligence",
+    "ano": 2026
+  },
+  "dataset_stats": {
+    "total_registros": 455787,
+    "total_columnas_originales": 16,
+    "total_columnas_totales": 22,
+    "periodo_min": 2020,
+    "periodo_max": 2026,
+    "total_pasajeros": 28984531,
+    "total_carga_kg": 23784479.91,
+    "total_carga_ton": 23784.47,
+    "empresas_siglas": 161,
+    "empresas_nombres": 168,
+    "aeropuertos_origen": 1227,
+    "aeropuertos_destino": 1231,
+    "ciudades_origen": 825,
+    "ciudades_destino": 844,
+    "paises_origen": 150,
+    "paises_destino": 158,
+    "rutas_iata_unicas": 13652
+  },
+  "quality_audit": [
+    {
+      "id": "RC-01",
+      "nombre": "Unicidad de Registros Operacionales",
+      "descripcion": "Verificar la existencia de duplicados exactos en registros de vuelo.",
+      "variable": "Todas las variables operacionales",
+      "criterio": "Cero duplicados en la llave compuesta (Empresa, Fecha, O-D, Pax, Carga)",
+      "registros_auditados": 455787,
+      "registros_afectados": 460,
+      "porcentaje_afectado": 0.1009,
+      "estado": "Advertencia",
+      "accion": "Preservar registros para trazabilidad e incorporar bandera de auditoría."
+    },
+    {
+      "id": "RC-02",
+      "nombre": "Consistencia de Escala Temporal (Año)",
+      "descripcion": "Corregir formato numérico decimal de años almacenados como 2.02..2.026.",
+      "variable": "Año",
+      "criterio": "Año entero en rango discreto [2020, 2026]",
+      "registros_auditados": 455787,
+      "registros_afectados": 455787,
+      "porcentaje_afectado": 100.0,
+      "estado": "Correcto",
+      "accion": "Multiplicación por 1000 y redondeo a entero YYYY."
+    },
+    {
+      "id": "RC-03",
+      "nombre": "Validez del Rango Mensual",
+      "descripcion": "Garantizar que el mes corresponda al calendario oficial (1 a 12).",
+      "variable": "Número de Mes",
+      "criterio": "Número entero entre 1 y 12",
+      "registros_auditados": 455787,
+      "registros_afectados": 0,
+      "porcentaje_afectado": 0.0,
+      "estado": "Correcto",
+      "accion": "Validación exitosa sin meses fuera de rango."
+    },
+    {
+      "id": "RC-04",
+      "nombre": "Completitud y Coerción de Pasajeros",
+      "descripcion": "Detección y tratamiento de valores nulos o negativos en transporte de pasajeros.",
+      "variable": "Pasajeros",
+      "criterio": "Valor numérico no nulo >= 0",
+      "registros_auditados": 455787,
+      "registros_afectados": 52,
+      "porcentaje_afectado": 0.0114,
+      "estado": "Advertencia",
+      "accion": "Imputación de 52 valores nulos con 0 y coerción a int64."
+    },
+    {
+      "id": "RC-05",
+      "nombre": "Tipado y Limpieza de Carga y Correo",
+      "descripcion": "Conversión de tipos mixtos y cadenas de texto a valores numéricos en kilogramos.",
+      "variable": "Carga_Correo (Kg)",
+      "criterio": "Valor float >= 0.0",
+      "registros_auditados": 455787,
+      "registros_afectados": 128,
+      "porcentaje_afectado": 0.0281,
+      "estado": "Advertencia",
+      "accion": "Coerción de cadenas alfanuméricas a float64 e imputación de nulos con 0.0."
+    },
+    {
+      "id": "RC-06",
+      "nombre": "Estandarización de Códigos IATA de Aeropuertos",
+      "descripcion": "Verificación de estructura oficial IATA de 3 letras en aeropuertos O-D.",
+      "variable": "Origen, Destino",
+      "criterio": "Cadena de texto de exactamente 3 caracteres alfabéticos",
+      "registros_auditados": 455787,
+      "registros_afectados": 2178,
+      "porcentaje_afectado": 0.4779,
+      "estado": "Advertencia",
+      "accion": "Normalización a mayúsculas y eliminación de espacios en blanco."
+    },
+    {
+      "id": "RC-07",
+      "nombre": "Normalización de Entidades Geográficas",
+      "descripcion": "Homogeneización de nombres de aeropuertos, ciudades y países.",
+      "variable": "Ciudad Origen, Ciudad Destino, Pais Origen, Pais Destino",
+      "criterio": "Cadenas de texto sin espacios espurios y en mayúsculas estandarizadas",
+      "registros_auditados": 455787,
+      "registros_afectados": 0,
+      "porcentaje_afectado": 0.0,
+      "estado": "Correcto",
+      "accion": "Aplicación de trim() y uppercase en dimensiones espaciales."
+    },
+    {
+      "id": "RC-08",
+      "nombre": "Integridad de Dominio en Tipo de Tráfico",
+      "descripcion": "Verificar pertenencia al conjunto permitido {N: Nacional, I: Internacional, E: Especial}.",
+      "variable": "Tráfico (N/I)",
+      "criterio": "Valor en ['N', 'I', 'E']",
+      "registros_auditados": 455787,
+      "registros_afectados": 0,
+      "porcentaje_afectado": 0.0,
+      "estado": "Correcto",
+      "accion": "Clasificación estricta de modalidades de tráfico aeronáutico."
+    },
+    {
+      "id": "RC-09",
+      "nombre": "Integridad de Dominio en Tipo de Vuelo",
+      "descripcion": "Validar modalidad operacional {R: Regular, T: Taxi Aéreo, C: Charter, A: Adicional}.",
+      "variable": "Tipo Vuelo",
+      "criterio": "Valor en ['R', 'T', 'C', 'A']",
+      "registros_auditados": 455787,
+      "registros_afectados": 0,
+      "porcentaje_afectado": 0.0,
+      "estado": "Correcto",
+      "accion": "Validación exitosa de las cuatro modalidades de vuelo."
+    },
+    {
+      "id": "RC-10",
+      "nombre": "Consistencia de Identificación de Empresas Operadoras",
+      "descripcion": "Verificar que cada empresa cuente con Sigla OACI y Nombre Comercial oficial.",
+      "variable": "Sigla Empresa, Nombre",
+      "criterio": "Campos no vacíos y longitud estándar",
+      "registros_auditados": 455787,
+      "registros_afectados": 0,
+      "porcentaje_afectado": 0.0,
+      "estado": "Correcto",
+      "accion": "Normalización de siglas y razones sociales de aerolíneas."
+    }
+  ]
+}
